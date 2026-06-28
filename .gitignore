@@ -8,3 +8,6 @@ docs/
 *.db
 *.db-wal
 *.db-shm
+
+# Docker bind-mounted SQLite data
+/data/

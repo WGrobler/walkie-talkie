@@ -1,0 +1,14 @@
+node_modules
+**/node_modules
+dist
+**/dist
+*.db
+*.db-shm
+*.db-wal
+data
+.env
+.git
+.github
+.claude
+.cursor
+*.md

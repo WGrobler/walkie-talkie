@@ -1,0 +1,29 @@
+services:
+  hub:
+    build: .
+    image: walkie-talkie-hub
+    container_name: walkie-talkie-hub
+    restart: unless-stopped
+    # Tokens come from .env (WALKIE_TALKIE_JOIN_TOKEN / WALKIE_TALKIE_ADMIN_TOKEN).
+    env_file:
+      - .env
+    # Container-correct runtime config (overrides anything host-specific in .env).
+    environment:
+      HUB_HOST: "0.0.0.0"
+      PORT: "9559"
+      WALKIE_TALKIE_DB_PATH: "/data/walkie-talkie.db"
+    ports:
+      - "9559:9559"
+    # SQLite DB persists here across container rebuilds.
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://localhost:9559/',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
